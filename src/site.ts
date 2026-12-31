@@ -1,7 +1,9 @@
-// Edit REPO_URL once you know where the TerrapinGit repository lives.
-export const REPO_URL = 'https://github.com/ajaymaharshi/TerrapinGit';
+// Source repository for the product.
+export const REPO_URL = 'https://github.com/Ajaymaharshi/Terrapingit';
 
-export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+// Not import.meta.env.BASE_URL: Vite's server build turns the relative base into '/',
+// so prerendered paths would differ from the client's.
+export const asset = (path: string) => `./${path}`;
 
 export type Feature = {
   id: string;
@@ -84,7 +86,7 @@ xcode-select --install`,
     title: 'Build and install',
     note: 'Builds the app, signs it ad-hoc, copies it to /Applications, enables the Finder extension and links the terrapingit command.',
     code: `git clone ${REPO_URL}.git
-cd TerrapinGit
+cd Terrapingit
 ./build-macos.sh --install`,
   },
   {
@@ -98,6 +100,21 @@ export const terminalExample = `terrapingit commit ~/src/project
 terrapingit log ~/src/project/README.md --all
 terrapingit diff ~/src/project/src/main.rs --rev1 HEAD~3
 terrapingit /command:pull /path:"/Users/me/src/project"`;
+
+export const questions = [
+  {
+    title: 'Is there a TortoiseGit for Mac?',
+    body: 'TortoiseGit itself runs only on Windows. TerrapinGit is an independent app that brings the same dialogs, overlay icons and right-click commands to Finder on macOS.',
+  },
+  {
+    title: 'Does it work on Intel Macs?',
+    body: 'Apple Silicon is the default. Building with the --universal option adds Intel support. Both need macOS 11 or later.',
+  },
+  {
+    title: 'Does it support Subversion?',
+    body: 'No. TerrapinGit works with Git repositories only. If you are moving from TortoiseSVN, most commands have a direct Git equivalent, listed in the README.',
+  },
+];
 
 export type Command = {name: string; dialog: string; notes: string};
 

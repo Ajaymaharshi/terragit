@@ -28,6 +28,7 @@ import {
   terminalExample,
   commands,
   parts,
+  questions,
   type Feature,
   type Command,
 } from '../site';
@@ -160,9 +161,10 @@ export default function Home() {
                     color="secondary"
                     justify="center"
                     textWrap="balance">
-                    The Commit, Log and Diff dialogs you know from Windows, with
-                    overlay icons and a right-click menu in Finder. Written in
-                    Rust and Swift for Apple Silicon.
+                    TerrapinGit is a Git client for macOS with the Commit, Log
+                    and Diff dialogs you know from Windows, plus overlay icons
+                    and a right-click menu in Finder. Written in Rust and Swift
+                    for Apple Silicon.
                   </Text>
                 </VStack>
                 <HStack gap={3}>
@@ -191,6 +193,8 @@ export default function Home() {
                     style={heroImage}
                     src={asset('screenshots/log.png')}
                     alt="Show log window with a commit graph, coloured branch and tag labels, commit details and the changed files"
+                    width={1100}
+                    height={780}
                     fetchPriority="high"
                   />
                 </AspectRatio>
@@ -291,6 +295,21 @@ export default function Home() {
                   </VStack>
                 ))}
               </Grid>
+            </VStack>
+
+            <Divider />
+
+            {/* Questions */}
+            <VStack gap={6}>
+              <SectionIntro id="questions" title="Questions" />
+              {questions.map(question => (
+                <VStack key={question.title} gap={2} maxWidth={MEASURE}>
+                  <Heading level={3}>{question.title}</Heading>
+                  <Text as="p" color="secondary" textWrap="pretty">
+                    {question.body}
+                  </Text>
+                </VStack>
+              ))}
             </VStack>
           </VStack>
         </LayoutContent>
